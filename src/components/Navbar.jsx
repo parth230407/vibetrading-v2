@@ -14,6 +14,7 @@ function Navbar() {
         <div className="nav-links">
           <a href="#overview">Overview</a>
           <a href="#workspace">Workspace</a>
+          <a href="#research-agent">Research agent</a>
           <a href="#approach">Our approach</a>
         </div>
 

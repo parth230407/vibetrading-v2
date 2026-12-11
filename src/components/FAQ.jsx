@@ -1,4 +1,5 @@
-import { ChevronDown } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
+import { useState } from 'react'
 
 const questions = [
   {
@@ -24,6 +25,8 @@ const questions = [
 ]
 
 function FAQ() {
+  const [openIndex, setOpenIndex] = useState(0)
+
   return (
     <section className="faq-section page-width" id="faq" aria-labelledby="faq-title">
       <div className="faq-intro">
@@ -34,13 +37,34 @@ function FAQ() {
 
       <div className="faq-list">
         {questions.map(({ question, answer }, index) => (
-          <details className="faq-item" key={question} open={index === 0}>
-            <summary>
-              <span>{question}</span>
-              <ChevronDown size={17} aria-hidden="true" />
-            </summary>
-            <p>{answer}</p>
-          </details>
+          <article className={`faq-item${openIndex === index ? ' is-open' : ''}`} key={question}>
+            <h3 className="faq-question" id={`faq-question-${index}`}>
+              <button
+                className="faq-trigger"
+                type="button"
+                aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
+                onClick={() => setOpenIndex(openIndex === index ? -1 : index)}
+              >
+                <span>{question}</span>
+                <span className="faq-icon" aria-hidden="true">
+                  <Plus className="faq-plus" size={16} strokeWidth={1.8} />
+                  <Minus className="faq-minus" size={16} strokeWidth={1.8} />
+                </span>
+              </button>
+            </h3>
+            <div
+              className="faq-answer"
+              id={`faq-answer-${index}`}
+              role="region"
+              aria-labelledby={`faq-question-${index}`}
+              aria-hidden={openIndex !== index}
+            >
+              <div className="faq-answer-inner">
+                <p>{answer}</p>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </section>

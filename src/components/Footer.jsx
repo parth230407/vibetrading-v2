@@ -3,6 +3,7 @@ import { ArrowUpRight, ChartNoAxesCombined } from 'lucide-react'
 const footerLinks = [
   { href: '#top', label: 'Home' },
   { href: '#workspace', label: 'Workspace' },
+  { href: '#research-agent', label: 'Research agent' },
   { href: '#product-experience', label: 'Product experience' },
   { href: '#features', label: 'Features' },
   { href: '#how-it-works', label: 'How it works' },
@@ -24,12 +25,16 @@ function Footer() {
         </div>
 
         <nav className="footer-nav" aria-label="Footer navigation">
+          <span className="footer-nav-heading">EXPLORE VIBETRADING</span>
           {footerLinks.map(({ href, label }) => <a href={href} key={href}>{label}</a>)}
         </nav>
 
         <div className="footer-bottom">
-          <span>VibeTrading is a visual product concept.</span>
-          <span>All displayed data and assistant responses are illustrative.</span>
+          <div className="footer-legal">
+            <span>Copyright {new Date().getFullYear()} VibeTrading</span>
+            <span>VibeTrading is a visual product concept.</span>
+          </div>
+          <span className="footer-disclaimer">All displayed data and assistant responses are illustrative.</span>
         </div>
       </div>
     </footer>

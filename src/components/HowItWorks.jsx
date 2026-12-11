@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, ChartNoAxesCombined, Search } from 'lucide-react'
 
 const steps = [
@@ -25,8 +26,37 @@ const steps = [
 ]
 
 function HowItWorks() {
+  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      setIsVisible(true)
+      return undefined
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true)
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' })
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section className="process-section" id="how-it-works" aria-labelledby="process-title">
+    <section
+      ref={sectionRef}
+      className={`process-section${isVisible ? ' is-visible' : ''}`}
+      id="how-it-works"
+      aria-labelledby="process-title"
+    >
       <div className="page-width process-inner">
         <div className="section-intro process-intro">
           <span className="section-eyebrow">HOW IT WORKS</span>
@@ -34,19 +64,24 @@ function HowItWorks() {
           <p>A lightweight framework for exploring a topic without jumping to conclusions.</p>
         </div>
 
-        <div className="process-grid">
-          {steps.map(({ number, Icon, title, description, prompt }, index) => (
-            <article className="process-step" key={number}>
-              <div className="process-step-top">
-                <span className="process-number">{number}</span>
-                <span className="process-icon"><Icon size={19} strokeWidth={1.8} aria-hidden="true" /></span>
-                {index < steps.length - 1 && <ArrowRight className="process-arrow" size={18} aria-hidden="true" />}
-              </div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-              <span className="process-prompt">{prompt}</span>
-            </article>
-          ))}
+        <div className="process-flow">
+          <div className="process-connector" aria-hidden="true"><span /></div>
+          <div className="process-grid" role="list" aria-label="Three illustrative research steps">
+            {steps.map(({ number, Icon, title, description, prompt }, index) => (
+              <article className="process-step" key={number} role="listitem">
+                <div className="process-step-top">
+                  <div className="process-node">
+                    <span className="process-icon"><Icon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                    <span className="process-number">{number}</span>
+                  </div>
+                  {index < steps.length - 1 && <ArrowRight className="process-arrow" size={17} aria-hidden="true" />}
+                </div>
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <span className="process-prompt">{prompt}</span>
+              </article>
+            ))}
+          </div>
         </div>
         <p className="process-disclaimer">Illustrative workflow only. No automated research or market forecasts are running.</p>
       </div>

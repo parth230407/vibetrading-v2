@@ -1,6 +1,9 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import ProductExperience from './components/ProductExperience.jsx'
+import MarketResearchAgent from './components/MarketResearchAgent.jsx'
+import DemoTradingTerminal from './components/DemoTradingTerminal.jsx'
+import MarketInsights from './components/MarketInsights.jsx'
 import IntelligenceFeatures from './components/IntelligenceFeatures.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import AboutVibeTrading from './components/AboutVibeTrading.jsx'
@@ -27,6 +30,9 @@ function App() {
       <main>
         <Hero />
         <ProductExperience />
+        <MarketResearchAgent />
+        <DemoTradingTerminal />
+        <MarketInsights />
         <IntelligenceFeatures />
         <HowItWorks />
         <AboutVibeTrading />
